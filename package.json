@@ -1,0 +1,55 @@
+{
+  "name": "phantom-dep-scan",
+  "version": "1.0.0",
+  "description": "Catch supply chain attacks before npm install finishes",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "bin": {
+    "phantom-dep-scan": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.json",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\"",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "keywords": [
+    "security",
+    "supply-chain",
+    "npm",
+    "scanner",
+    "phantom-dependency",
+    "cli",
+    "monorepo"
+  ],
+  "author": "Evgeny Balyakin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/balyakin/phantom-dep-scan.git"
+  },
+  "homepage": "https://github.com/balyakin/phantom-dep-scan#readme",
+  "bugs": {
+    "url": "https://github.com/balyakin/phantom-dep-scan/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.57",
+    "typescript": "^5.8.3"
+  }
+}
